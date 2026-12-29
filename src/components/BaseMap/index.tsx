@@ -11,6 +11,7 @@ import {
   ControlPosition,
   GeolocateControl,
   GeolocateResultEvent,
+  GlobeControl,
   Map,
   MapRef,
   NavigationControl,
@@ -23,8 +24,6 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 import maplibregl, { ProjectionSpecification } from "maplibre-gl";
 import { Protocol as PMTilesProtocol } from "pmtiles";
-
-import { GlobeControl } from "../GlobeControl";
 
 // Initialize PMTiles protocol once
 let pmTilesInitialized = false;
