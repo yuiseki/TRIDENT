@@ -22,7 +22,12 @@ import {
   Layer,
 } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
-import maplibregl, { ProjectionSpecification } from "maplibre-gl";
+import "@/lib/maplibre/setupWorker";
+import {
+  addProtocol,
+  type Map as MapLibreMap,
+  type ProjectionSpecification,
+} from "maplibre-gl";
 import { Protocol as PMTilesProtocol } from "pmtiles";
 
 // Initialize PMTiles protocol once
@@ -30,7 +35,7 @@ let pmTilesInitialized = false;
 const initializePMTiles = () => {
   if (!pmTilesInitialized) {
     const protocol = new PMTilesProtocol();
-    maplibregl.addProtocol("pmtiles", protocol.tile);
+    addProtocol("pmtiles", protocol.tile);
     pmTilesInitialized = true;
   }
 };
@@ -41,7 +46,7 @@ const initializeMapterhorn = () => {
   if (!mapterhornInitialized) {
     // 独自スキーム "mapterhorn://" を定義し、そこから planet.pmtiles のタイルを読む
     const protocol = new PMTilesProtocol();
-    maplibregl.addProtocol("mapterhorn", (params, callback) => {
+    addProtocol("mapterhorn", (params, callback) => {
       const url = params.url.replace(/^mapterhorn:\/\//, "pmtiles://");
       return protocol.tile({ ...params, url }, callback);
     });
@@ -99,7 +104,7 @@ export const BaseMap: React.FC<{
   const [projection, setProjection] = useState(initialProjection);
   const terrain = { source: "terrain-dem", exaggeration: 0.13 };
 
-  const applyAtmosphere = (mapInstance: maplibregl.Map) => {
+  const applyAtmosphere = (mapInstance: MapLibreMap) => {
     // 現在の時刻から太陽の位置を計算
     const now = new Date();
     const dayOfYear = Math.floor(

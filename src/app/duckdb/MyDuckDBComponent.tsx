@@ -19,6 +19,7 @@ import Map, {
   useMap,
 } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "@/lib/maplibre/setupWorker";
 import { TextInput } from "@/components/TextInput";
 import { nextPostJsonWithCache } from "@/utils/nextPostJson";
 

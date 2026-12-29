@@ -43,7 +43,7 @@
     "apache-arrow": "^17.0.0",
     "hnswlib-node": "^3.0.0",
     "langchain": "^1.6.16",
-    "maplibre-gl": "^5.24.2",
+    "maplibre-gl": "^6.23.1",
     "next": "16.5.3",
     "next-auth": "^5.0.0-beta.25",
     "osmtogeojson": "^3.0.0-beta.5",

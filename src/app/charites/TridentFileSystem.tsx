@@ -7,6 +7,7 @@ import { useKeyBind } from "@/hooks/keybind";
 import { parseYamlWithIncludes } from "@/utils/parseYaml";
 import Map, { GeolocateControl } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "@/lib/maplibre/setupWorker";
 import { TridentCharitesDefaultContents } from "@/lib/trident/charites/default";
 import { TextInput } from "@/components/TextInput";
 import { nextPostJsonWithCache } from "@/utils/nextPostJson";
