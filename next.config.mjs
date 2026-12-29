@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  swcMinify: false,
   // Next.js sends `Cache-Control: s-maxage=31536000` on prerendered pages, and
   // a CDN in front of us honours it. The HTML names content-hashed chunks, so
   // an edge copy kept for a year points at files that no longer exist after a
